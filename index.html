@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
@@ -104,8 +104,8 @@
       --leaf: #3D9B3B;
       --white: #FFFFFF;
       --radius: 22px;
-      --font-display: "Montserrat", sans-serif;
-      --font-body: "Poppins", sans-serif;
+      --font-display: "Outfit", sans-serif;
+      --font-body: "Outfit", sans-serif;
     }
 
     * {
@@ -1660,7 +1660,7 @@
       font-size: 16px;
       text-align: center;
       transition: transform .3s ease;
-      color: var(--indigo);
+      color: #00D4FF;
     }
 
     .foot-grid ul li a:hover i {
@@ -1673,6 +1673,19 @@
       color: rgba(255, 255, 255, .78);
       max-width: 100%;
       line-height: 1.75;
+    }
+
+    .footer-map {
+      margin-top: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+    }
+
+    .footer-map iframe {
+      display: block;
+      width: 100%;
     }
 
     .foot-legal {
@@ -2319,6 +2332,16 @@
         <div>
           <h4><i class="fas fa-location-dot"></i> Visit Us</h4>
           <p>Plot 507, Upper Mawanda Road<br>Behind Corner House<br>Kampala, Uganda</p>
+          <div class="footer-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15959.025345722423!2d32.57143415!3d0.33444455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbc1d3824f2b1%3A0x673e271708819!2sUpper%20Mawanda%20Rd%2C%20Kampala!5e0!3m2!1sen!2sug!4v1715500000000!5m2!1sen!2sug" 
+                    width="100%" 
+                    height="200" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Galiway Location Map"></iframe>
+          </div>
         </div>
       </div>
       <div class="foot-legal">
