@@ -577,11 +577,52 @@
       background: none;
       border: none;
       cursor: pointer;
-      padding: 6px
+      padding: 6px;
+      position: relative;
+      width: 40px;
+      height: 40px;
+      z-index: 1001;
     }
 
     .menu-toggle svg {
-      display: block
+      display: block;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+
+    .menu-toggle .menu-icon {
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+
+    .menu-toggle .close-icon {
+      opacity: 0;
+      transform: rotate(-90deg);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin-left: -13px;
+      margin-top: -13px;
+    }
+
+    .menu-toggle.active .menu-icon {
+      opacity: 0;
+      transform: rotate(90deg);
+    }
+
+    .menu-toggle.active .close-icon {
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+
+    .menu-toggle svg line,
+    .menu-toggle svg path {
+      stroke: #fff;
+      transition: stroke .4s ease;
+    }
+
+    header.scrolled .menu-toggle svg line,
+    header.scrolled .menu-toggle svg path {
+      stroke: var(--indigo);
     }
 
     /* ============ HERO ============ */
@@ -1777,29 +1818,60 @@
       }
 
       .nav-links {
-        display: none;
         position: absolute;
         top: calc(100% + 10px);
         left: 0;
         right: 0;
         background: rgba(250, 249, 246, .98);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
         border: 1px solid var(--line);
         border-radius: 18px;
         flex-direction: column;
         padding: 26px;
         gap: 20px;
         box-shadow: 0 20px 50px rgba(35, 31, 32, .14);
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: max-height .4s cubic-bezier(0.4, 0, 0.2, 1), 
+                    opacity .3s ease, 
+                    transform .4s cubic-bezier(0.4, 0, 0.2, 1);
+        pointer-events: none;
       }
 
       .nav-links.open {
-        display: flex
+        display: flex;
+        max-height: 500px;
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
       }
+
+      .nav-links li {
+        opacity: 0;
+        transform: translateX(-20px);
+        transition: opacity .3s ease, transform .3s ease;
+      }
+
+      .nav-links.open li {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .nav-links.open li:nth-child(1) { transition-delay: .05s; }
+      .nav-links.open li:nth-child(2) { transition-delay: .1s; }
+      .nav-links.open li:nth-child(3) { transition-delay: .15s; }
+      .nav-links.open li:nth-child(4) { transition-delay: .2s; }
+      .nav-links.open li:nth-child(5) { transition-delay: .25s; }
 
       .nav-links a:not(.btn) {
         padding: 12px 0;
         border-radius: 0;
         width: 100%;
-        text-align: center
+        text-align: center;
+        color: var(--indigo) !important;
       }
 
       .nav-links a:not(.btn):hover {
@@ -1903,11 +1975,16 @@
         <img class="gw-logo" src="assets/galiwater-logo.png" alt="Galiwater Limited">
       </a>
       <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2"
+        <svg class="menu-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2"
           stroke-linecap="round">
           <line x1="4" y1="7" x2="20" y2="7" />
           <line x1="4" y1="12" x2="20" y2="12" />
           <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg class="close-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2.5"
+          stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
         </svg>
       </button>
       <ul class="nav-links" id="navlinks">
@@ -2316,11 +2393,17 @@
       var links = document.getElementById("navlinks");
       toggle.addEventListener("click", function () {
         var open = links.classList.toggle("open");
+        toggle.classList.toggle("active");
         toggle.setAttribute("aria-expanded", open);
         toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       });
       links.addEventListener("click", function (e) {
-        if (e.target.tagName === "A") { links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+        if (e.target.tagName === "A") { 
+          links.classList.remove("open"); 
+          toggle.classList.remove("active");
+          toggle.setAttribute("aria-expanded", "false"); 
+          toggle.setAttribute("aria-label", "Open menu");
+        }
       });
 
       /* reveal on scroll */
